@@ -1,0 +1,921 @@
+
+/* =========================================
+   1. GLOBAL STYLING
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #e75480;
+    --secondary: #ff8fab;
+    --light-pink: #ffe4ec;
+    --soft-pink: #fff0f5;
+    --dark-pink: #a8325a;
+    --white: #ffffff;
+    --text: #593344;
+    --gold: #d4a373;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--soft-pink);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   2. NAVIGATION BAR
+========================================= */
+
+.header {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(15px);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 3px 20px rgba(231, 84, 128, 0.08);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--dark-pink);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.navbar {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: var(--primary);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+
+/* =========================================
+   3. HOME SECTION
+========================================= */
+
+.home {
+    min-height: 92vh;
+    padding: 100px 8%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at top left, #ffd6e3, transparent 45%),
+        linear-gradient(135deg, #fff0f5, #ffdce8, #ffeaf0);
+}
+
+.home-content {
+    max-width: 850px;
+    z-index: 2;
+}
+
+.welcome-text {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.home h1 {
+    font-size: clamp(42px, 6vw, 75px);
+    line-height: 1.2;
+    color: #70364e;
+    margin-bottom: 25px;
+}
+
+.home h1 span {
+    display: block;
+    color: var(--primary);
+    font-style: italic;
+}
+
+.home-description {
+    max-width: 620px;
+    margin: auto;
+    line-height: 2;
+    font-size: 17px;
+    color: #80596b;
+}
+
+.main-btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 15px 35px;
+
+    border-radius: 50px;
+
+    color: white;
+    background: linear-gradient(135deg, #e75480, #ff8fab);
+
+    font-weight: bold;
+
+    box-shadow: 0 10px 25px rgba(231, 84, 128, 0.3);
+
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(231, 84, 128, 0.4);
+}
+
+.home-footer {
+    margin-top: 65px;
+    color: #a56c82;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+}
+
+
+/* Floating Hearts */
+
+.floating-heart {
+    position: absolute;
+    color: rgba(231, 84, 128, 0.35);
+    animation: floatHeart 5s ease-in-out infinite;
+}
+
+.heart-one {
+    top: 20%;
+    left: 12%;
+    font-size: 65px;
+}
+
+.heart-two {
+    right: 15%;
+    top: 30%;
+    font-size: 45px;
+    animation-delay: 1s;
+}
+
+.heart-three {
+    bottom: 15%;
+    left: 20%;
+    font-size: 35px;
+    animation-delay: 2s;
+}
+
+@keyframes floatHeart {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(12deg);
+    }
+}
+
+
+/* =========================================
+   4. COMMON SECTION STYLING
+========================================= */
+
+.section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.small-heading {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2,
+.letter-container h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    color: #70364e;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 span,
+.letter-container h2 span {
+    color: var(--primary);
+    font-style: italic;
+}
+
+.section-heading > p:last-child {
+    color: #987184;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   5. OUR STORY SECTION
+========================================= */
+
+.story {
+    background: linear-gradient(135deg, #fff5f8, #ffe4ec);
+}
+
+.story-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.story-card {
+    padding: 40px 25px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.75);
+
+    border: 1px solid rgba(231, 84, 128, 0.15);
+    border-radius: 22px;
+
+    box-shadow: 0 10px 35px rgba(231, 84, 128, 0.08);
+
+    transition: 0.4s;
+}
+
+.story-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 18px 40px rgba(231, 84, 128, 0.18);
+}
+
+.story-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 25px;
+
+    border-radius: 50%;
+    background: #ffe0e9;
+
+    color: var(--primary);
+    font-size: 32px;
+}
+
+.story-card h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+    color: #743d55;
+}
+
+.story-card p {
+    color: #987184;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   6. MEMORY GALLERY
+========================================= */
+
+.memories {
+    background: #fffafb;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+
+    max-width: 1150px;
+    margin: auto;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 20px;
+    padding: 10px;
+
+    background: white;
+
+    box-shadow: 0 10px 35px rgba(231, 84, 128, 0.12);
+
+    transition: 0.4s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 45px rgba(231, 84, 128, 0.22);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 300px;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 14px;
+
+    transition: transform 0.5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.06);
+}
+
+.gallery-caption {
+    text-align: center;
+    padding: 18px 8px 12px;
+}
+
+.gallery-caption h3 {
+    color: #a8325a;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.gallery-caption p {
+    color: #b27b91;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   7. OUR SONG SECTION
+========================================= */
+
+.song {
+    background:
+        radial-gradient(circle at top right, #ffc3d5, transparent 40%),
+        linear-gradient(135deg, #ffe4ec, #fff0f5, #ffdce8);
+}
+
+.song-container {
+    max-width: 750px;
+    margin: auto;
+
+    text-align: center;
+
+    padding: 65px 35px;
+
+    background: rgba(255, 255, 255, 0.65);
+
+    border: 1px solid rgba(231, 84, 128, 0.2);
+
+    border-radius: 30px;
+
+    box-shadow: 0 15px 45px rgba(231, 84, 128, 0.12);
+}
+
+.music-icon {
+    width: 100px;
+    height: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 30px auto;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #e75480, #ff9ab5);
+
+    color: white;
+    font-size: 45px;
+
+    box-shadow: 0 0 0 12px rgba(231, 84, 128, 0.1),
+                0 0 35px rgba(231, 84, 128, 0.3);
+
+    animation: musicPulse 2s infinite;
+}
+
+@keyframes musicPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+.song-container h2 {
+    font-size: 40px;
+    color: #743d55;
+    margin-bottom: 18px;
+}
+
+.song-container > p:not(.small-heading):not(.music-note) {
+    color: #987184;
+    line-height: 1.9;
+}
+
+.music-player {
+    margin-top: 30px;
+}
+
+.play-btn {
+    border: none;
+    outline: none;
+
+    padding: 16px 35px;
+
+    border-radius: 50px;
+
+    background: linear-gradient(135deg, #e75480, #ff8fab);
+
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 10px 25px rgba(231, 84, 128, 0.3);
+
+    transition: 0.3s;
+}
+
+.play-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 15px 35px rgba(231, 84, 128, 0.4);
+}
+
+.music-note {
+    margin-top: 22px;
+    color: #b27b91;
+    font-style: italic;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   8. SPECIAL MOMENTS
+========================================= */
+
+.special {
+    background: #fffafb;
+}
+
+.special-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+
+    max-width: 1100px;
+    margin: auto;
+}
+
+.special-card {
+    text-align: center;
+    padding: 40px 25px;
+
+    border-radius: 25px;
+
+    background: linear-gradient(145deg, #fff0f5, #ffe1e9);
+
+    border: 1px solid #ffd0df;
+
+    transition: 0.4s;
+}
+
+.special-card:hover {
+    transform: translateY(-10px);
+    background: linear-gradient(145deg, #ffe1e9, #ffcbd9);
+}
+
+.special-card span {
+    font-size: 45px;
+    color: var(--primary);
+}
+
+.special-card h3 {
+    margin: 20px 0 12px;
+    color: #743d55;
+    font-size: 22px;
+}
+
+.special-card p {
+    color: #987184;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   9. LOVE LETTER SECTION
+========================================= */
+
+.letter {
+    background: linear-gradient(135deg, #ffe4ec, #fff0f5);
+}
+
+.letter-container {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.letter-box {
+    margin-top: 45px;
+
+    padding: 55px;
+
+    text-align: left;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    border: 1px solid rgba(231, 84, 128, 0.2);
+
+    border-radius: 25px;
+
+    box-shadow: 0 15px 45px rgba(231, 84, 128, 0.12);
+
+    position: relative;
+}
+
+.letter-box::before {
+    content: "♥";
+    position: absolute;
+    top: -25px;
+    right: 35px;
+
+    font-size: 55px;
+    color: #ff8fab;
+}
+
+.letter-box h3 {
+    color: #a8325a;
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.letter-box p {
+    color: #80596b;
+    font-size: 15px;
+    line-height: 2.2;
+    margin-bottom: 18px;
+}
+
+.letter-box .signature {
+    margin-top: 35px;
+    line-height: 1.8;
+}
+
+.signature span {
+    display: block;
+    color: var(--primary);
+    font-style: italic;
+}
+
+
+/* =========================================
+   10. FINAL SURPRISE SECTION
+========================================= */
+
+.final-section {
+    padding: 110px 8%;
+
+    text-align: center;
+
+    background:
+        radial-gradient(circle at center, #f7a8bd, transparent 70%),
+        linear-gradient(135deg, #e75480, #c43d6d);
+
+    color: white;
+}
+
+.final-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.final-heart {
+    font-size: 65px;
+    margin-bottom: 25px;
+
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.2);
+    }
+
+    50% {
+        transform: scale(1);
+    }
+}
+
+.final-content h2 {
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.final-content h2 span {
+    display: block;
+    font-style: italic;
+    color: #ffe5ed;
+}
+
+.final-content p {
+    max-width: 600px;
+    margin: auto;
+
+    line-height: 2;
+    font-size: 16px;
+    color: #fff0f5;
+}
+
+.final-content h3 {
+    margin-top: 35px;
+    font-size: 23px;
+    color: #fff0f5;
+}
+
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+.footer {
+    padding: 30px 15px;
+
+    text-align: center;
+
+    background: #70364e;
+    color: #ffe4ec;
+
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+/* =========================================
+   12. RESPONSIVE DESIGN - TABLETS
+========================================= */
+
+@media (max-width: 992px) {
+
+    .header {
+        padding: 20px 5%;
+    }
+
+    .navbar {
+        gap: 18px;
+    }
+
+    .section {
+        padding: 80px 5%;
+    }
+
+    .gallery-item img {
+        height: 250px;
+    }
+
+}
+
+
+/* =========================================
+   13. RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .navbar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        display: none;
+        flex-direction: column;
+
+        gap: 0;
+
+        background: white;
+
+        box-shadow: 0 10px 20px rgba(231, 84, 128, 0.1);
+    }
+
+    .navbar.active {
+        display: flex;
+    }
+
+    .navbar a {
+        padding: 16px 7%;
+        border-bottom: 1px solid #ffe4ec;
+    }
+
+    .home {
+        min-height: 85vh;
+        padding: 80px 6%;
+    }
+
+    .home h1 {
+        font-size: 42px;
+    }
+
+    .home-description {
+        font-size: 15px;
+    }
+
+    .welcome-text {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .heart-one {
+        font-size: 35px;
+        left: 5%;
+    }
+
+    .heart-two {
+        font-size: 30px;
+        right: 5%;
+    }
+
+    .heart-three {
+        font-size: 25px;
+    }
+
+    .section {
+        padding: 75px 6%;
+    }
+
+    .section-heading {
+        margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+    .story-container,
+    .special-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .story-card,
+    .special-card {
+        padding: 32px 22px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .gallery-item {
+        padding: 7px;
+    }
+
+    .gallery-item img {
+        height: 210px;
+    }
+
+    .gallery-caption h3 {
+        font-size: 17px;
+    }
+
+    .gallery-caption p {
+        font-size: 11px;
+    }
+
+    .song-container {
+        padding: 45px 20px;
+    }
+
+    .song-container h2 {
+        font-size: 32px;
+    }
+
+    .letter-box {
+        padding: 35px 23px;
+    }
+
+    .letter-box p {
+        font-size: 14px;
+    }
+
+    .final-section {
+        padding: 80px 6%;
+    }
+
+    .final-content h3 {
+        font-size: 19px;
+    }
+
+}
+
+
+/* =========================================
+   14. SMALL MOBILE PHONES
+========================================= */
+
+@media (max-width: 400px) {
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .home h1 {
+        font-size: 34px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item img {
+        height: 300px;
+    }
+
+    .main-btn {
+        padding: 13px 24px;
+        font-size: 13px;
+    }
+
+    .letter-box {
+        padding: 30px 18px;
+    }
+
+}
